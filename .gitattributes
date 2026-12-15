@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.png binary
+*.ico binary
+# Preserve the exact upstream provider descriptor in the packaged JAR.
+src/main/resources/META-INF/services/* -text

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the release you used, the upstream QuIET toolkit and QuPath as described in the README."
+type: software
+title: "QuIET-IF"
+version: "1.5.1-IF-custom.1"
+authors:
+  - name: "Blite02"
+repository-code: "https://github.com/Blite02/qupath-extension-image-export-toolkit-IF"
+license: Apache-2.0
+references:
+  - type: software
+    title: "QuPath Image Export Toolkit (QuIET)"
+    version: "1.5.1"
+    authors:
+      - family-names: "Nelson"
+        given-names: "Michael"
+    publisher:
+      name: "UW-LOCI"
+    repository-code: "https://github.com/uw-loci/qupath-extension-image-export-toolkit"

@@ -1,0 +1,13 @@
+QuIET-IF, 1.5.1-IF-custom.1
+An independent modification of the QuPath Image Export Toolkit (QuIET).
+Original work: Copyright 2026 Regents of the University of Wisconsin-Madison
+Original project: UW-LOCI, https://github.com/uw-loci/qupath-extension-image-export-toolkit
+Original extension author: Michael Nelson
+Independent adaptation: https://github.com/Blite02/qupath-extension-image-export-toolkit-IF
+Upstream tag: v1.5.1 (d11167d859952e51150784dd28c078be4795a932)
+
+Changes by Blite02 and the QuIET-IF contributors include per-annotation channel export,
+RGB component handling, scale bars, output planning, provenance, user interface,
+tests and build configuration. This distribution is maintained independently.
+It is neither an official UW-LOCI release nor a QuPath project release.
+Distributed under the Apache License, Version 2.0. See LICENSE.

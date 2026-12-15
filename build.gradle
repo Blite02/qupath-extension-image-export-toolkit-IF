@@ -1,0 +1,65 @@
+// QuIET IF uses the libraries shipped with the target QuPath release.
+plugins { id 'java' }
+
+group = 'io.github.blite02'
+version = '1.5.1-IF-custom.1'
+
+def appPath = findProperty('qupathApp') ?: System.getenv('QUPATH_APP_DIR')
+if (!appPath || !new File(file(appPath), 'qupath-core-0.7.0.jar').isFile()) {
+    throw new GradleException('Set QUPATH_APP_DIR or -PqupathApp to the QuPath 0.7.0 app folder containing qupath-core-0.7.0.jar.')
+}
+def host = fileTree(dir: file(appPath), include: '*.jar')
+def offlineRepo = findProperty('testRepo')
+repositories {
+    if (offlineRepo) {
+        maven {
+            url = uri(offlineRepo)
+            metadataSources { artifact() }
+        }
+    } else {
+        mavenCentral()
+    }
+}
+
+dependencies {
+    compileOnly host
+    testImplementation host
+    testImplementation 'org.junit.platform:junit-platform-console-standalone:1.9.1@jar'
+    testImplementation 'org.assertj:assertj-core:3.24.2@jar'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+    options.compilerArgs.add('-proc:none')
+}
+
+def examples = layout.buildDirectory.dir('examples').get().asFile
+test {
+    useJUnitPlatform()
+    maxHeapSize = '2g'
+    systemProperty 'java.awt.headless', 'true'
+    systemProperty 'java.util.prefs.PreferencesFactory', 'qupath.ext.quiet.export.MemoryPreferences'
+    systemProperty 'quiet.exampleDir', examples.absolutePath
+    outputs.dir(examples)
+    doFirst { examples.mkdirs() }
+}
+
+// Keep the familiar task and file name. QuPath supplies all runtime libraries.
+jar {
+    archiveClassifier = 'all'
+    from(['LICENSE', 'NOTICE']) { into 'licenses' }
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    manifest {
+        attributes('Implementation-Title': project.name,
+                   'Implementation-Version': project.version,
+                   'Automatic-Module-Name': 'io.github.blite02.quiet.ifexport',
+                   'QuPath-Version': '0.7.0')
+    }
+}
+tasks.register('shadowJar') {
+    group = 'build'
+    description = 'Build the installable QuIET IF extension JAR.'
+    dependsOn tasks.named('jar')
+}
