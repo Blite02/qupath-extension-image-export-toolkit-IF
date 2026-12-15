@@ -8,7 +8,7 @@ Export the individual fluorescence channels and a merged image for every selecte
 
 **QuIET-IF** builds on [QuPath Image Export Toolkit (QuIET) v1.5.1](https://github.com/uw-loci/qupath-extension-image-export-toolkit/tree/v1.5.1), originally developed by **[Michael Nelson](https://github.com/uw-loci/qupath-extension-image-export-toolkit/blob/v1.5.1/src/main/java/qupath/ext/quiet/QuietExtension.java#L29)** and published by **UW-LOCI**. Thank you to Michael Nelson and the upstream contributors for sharing QuIET under the Apache 2.0 license.
 
-**Blite02** independently maintains this adaptation for **QuPath 0.7.0 on Windows**. It extends the original export wizard to batch export aligned channel panels and merged images, preview calibrated scale bars and estimate output sizes from the selected regions.
+**[Blite02](https://github.com/Blite02)** is the primary maintainer of QuIET-IF for **QuPath 0.7.0 on Windows**. It extends the original export wizard to batch export aligned channel panels and merged images, preview calibrated scale bars and estimate output sizes from the selected regions.
 
 | Red | Green | Blue | Merge |
 |:---:|:---:|:---:|:---:|
@@ -52,8 +52,17 @@ Use **Save defaults** to keep these settings. Choose an empty output folder, che
 
 For repeatable tests and current limits, see [build and validation](docs/BUILD.md). Please use [synthetic data for issue reports](CONTRIBUTING.md).
 
+## Contributors and contributions
+
+| Contributor or tool | Role | Contribution |
+| --- | --- | --- |
+| [Michael Nelson](https://github.com/uw-loci/qupath-extension-image-export-toolkit/blob/v1.5.1/src/main/java/qupath/ext/quiet/QuietExtension.java#L29) | Original QuIET author | Developed the original QuIET extension and its export framework. |
+| [Blite02](https://github.com/Blite02) | Primary maintainer | Maintains QuIET-IF and leads the design and development of its fluorescence export features. |
+| [ttzccccc](https://github.com/ttzccccc) | Testing and feedback | Tested the plugin, verified export features and shared feedback on the workflow. |
+| ChatGPT & Codex (OpenAI) | AI development tools | Assisted with code changes, debugging, automated tests and documentation. |
+
 ## Attribution and citation
 
-This variant retains the QuIET wizard and other export modes. See [NOTICE](NOTICE) and the [Apache 2.0 license](LICENSE). It is independent of UW-LOCI and the QuPath team. The upstream project documents AI-assisted development. Codex assisted with the IF changes, tests and packaging.
+This variant retains the QuIET wizard and other export modes. See [NOTICE](NOTICE) and the [Apache 2.0 license](LICENSE). It is independent of UW-LOCI and the QuPath team. The upstream project documents AI-assisted development.
 
 When publishing, report the exact custom version, [upstream QuIET](https://github.com/uw-loci/qupath-extension-image-export-toolkit/tree/v1.5.1) and [QuPath, Bankhead et al., Scientific Reports 7, 16878 (2017)](https://doi.org/10.1038/s41598-017-17204-5). Record any display adjustments used for your figures.

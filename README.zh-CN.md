@@ -8,7 +8,7 @@
 
 **QuIET-IF** 基于 **[Michael Nelson](https://github.com/uw-loci/qupath-extension-image-export-toolkit/blob/v1.5.1/src/main/java/qupath/ext/quiet/QuietExtension.java#L29)** 开发、由 **UW-LOCI** 发布的 [QuPath Image Export Toolkit（QuIET）v1.5.1](https://github.com/uw-loci/qupath-extension-image-export-toolkit/tree/v1.5.1) 二次开发。感谢 Michael Nelson 和原项目贡献者以 Apache 2.0 许可证开放源代码。
 
-本版由 **Blite02** 独立维护，面向 **Windows 版 QuPath 0.7.0**。在原有导出向导的基础上，本版支持按标注批量导出空间对齐的单通道图与合并图、实时预览校准比例尺，并按实际选中的区域估算输出尺寸。
+**[Blite02](https://github.com/Blite02)** 是 QuIET-IF 的主要维护者。本版面向 **Windows 版 QuPath 0.7.0**。在原有导出向导的基础上，本版支持按标注批量导出空间对齐的单通道图与合并图、实时预览校准比例尺，并按实际选中的区域估算输出尺寸。
 
 | 红色分量 | 绿色分量 | 蓝色分量 | 合并图 |
 |:---:|:---:|:---:|:---:|
@@ -49,8 +49,17 @@ Get-FileHash -Algorithm SHA256 .\qupath-extension-image-export-toolkit-1.5.1-IF-
 - 叠加层或 GeoJSON 导出前请保存项目。部分原有叠加按首平面绘制，多 Z/T 图像使用前需核对平面。IF 导出脚本依赖本定制版 JAR。
 - 公开测试使用模拟数据。其他 QuPath 版本、非 Windows 平台及不同设备厂商的数据仍需验证。反馈问题请遵守[隐私说明](CONTRIBUTING.md)。
 
+## 贡献者及贡献
+
+| 贡献者或工具 | 角色 | 主要贡献 |
+| --- | --- | --- |
+| [Michael Nelson](https://github.com/uw-loci/qupath-extension-image-export-toolkit/blob/v1.5.1/src/main/java/qupath/ext/quiet/QuietExtension.java#L29) | 原版 QuIET 作者 | 开发原版 QuIET 插件及其图像导出框架。 |
+| [Blite02](https://github.com/Blite02) | 主要维护者 | 负责 QuIET-IF 的功能设计、二次开发、免疫荧光图像导出优化和项目维护。 |
+| [ttzccccc](https://github.com/ttzccccc) | 测试与反馈 | 参与插件实际测试，验证导出功能并反馈使用体验。 |
+| ChatGPT & Codex (OpenAI) | AI 开发辅助工具 | 辅助代码开发、调试、自动化测试及文档编写。 |
+
 ## 许可与引用
 
-本项目保留原有向导和其他导出模式，按 [Apache 2.0](LICENSE) 分发。来源与修改说明见 [NOTICE](NOTICE)。本版本由社区独立维护，开发和测试使用了 Codex 辅助。
+本项目保留原有向导和其他导出模式，按 [Apache 2.0](LICENSE) 分发。来源与修改说明见 [NOTICE](NOTICE)。
 
 论文中请记录实际使用的定制版本、[上游 QuIET](https://github.com/uw-loci/qupath-extension-image-export-toolkit/tree/v1.5.1) 及 [QuPath 论文，Bankhead 等，2017](https://doi.org/10.1038/s41598-017-17204-5)，并说明图像显示范围等处理步骤。
