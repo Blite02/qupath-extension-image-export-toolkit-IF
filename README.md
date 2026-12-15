@@ -14,7 +14,7 @@ Export the individual fluorescence channels and a merged image for every selecte
 |:---:|:---:|:---:|:---:|
 | ![Red component](docs/images/Red.png) | ![Green component](docs/images/Green.png) | ![Blue component](docs/images/Blue.png) | ![Merged RGB](docs/images/Merge.png) |
 
-These PNGs are direct exports from one 480 × 360 pixel crop of a [synthetic RGB pattern](src/test/java/qupath/ext/quiet/export/SyntheticDemoTest.java). The 20 µm bar spans 80 pixels at 0.25 µm/px. Click any image to inspect it at full size.
+**Immunofluorescence example.** QuIET-IF exported the red, green and blue components and the merge from the same annotation on an RGB fluorescence image. Each panel is 616 × 407 pixels at downsample 1, with a 20 µm scale bar. The TIFF exports were converted to PNG without changing pixel values. Click a panel to view it at full size.
 
 ## Installation
 

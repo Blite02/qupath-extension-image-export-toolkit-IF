@@ -40,10 +40,10 @@ Local run on Windows with QuPath 0.7.0 libraries, JDK 25.0.2 and Gradle 9.2.1. A
 | Publication White | The tests compare all four panels on a black field and sum fractional white coverage along the bar. The maximum absolute error across 12 combinations was 0.00293 px. |
 
 - [IF acceptance tests](../src/test/java/qupath/ext/quiet/export/IfAcceptanceTest.java)
-- [Synthetic pattern and displayed examples](../src/test/java/qupath/ext/quiet/export/SyntheticDemoTest.java)
+- [Synthetic pattern for the automated export test](../src/test/java/qupath/ext/quiet/export/SyntheticDemoTest.java)
 - [Measured bar lengths](scale_measurements.csv) for 20, 50 and 100 µm at downsample 1, 2, 4 and 8 with 0.3255 µm/px horizontal calibration.
 
-After a clean build, open `build/reports/tests/test/index.html`, `build/examples/demo/` and `build/examples/scale_measurements.csv`. Installed fonts can affect label rasterization. An exact PNG hash match across operating systems is not assumed.
+After a clean build, open `build/reports/tests/test/index.html`, `build/examples/demo/` and `build/examples/scale_measurements.csv`. The test generates synthetic images in the build directory. The README panels in `docs/images/` are separate exports from an actual RGB fluorescence image. Installed fonts can affect label rasterization. An exact PNG hash match across operating systems is not assumed.
 
 ## Before distributing another build
 

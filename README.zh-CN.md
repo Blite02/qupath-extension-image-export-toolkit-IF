@@ -14,7 +14,7 @@
 |:---:|:---:|:---:|:---:|
 | ![红色](docs/images/Red.png) | ![绿色](docs/images/Green.png) | ![蓝色](docs/images/Blue.png) | ![合并](docs/images/Merge.png) |
 
-上图由插件从同一幅[模拟 RGB 图案](src/test/java/qupath/ext/quiet/export/SyntheticDemoTest.java)导出，不含真实切片。每幅图为 480 × 360 像素，模拟校准为 0.25 µm/px，20 µm 比例尺长 80 像素。点击图片可查看原图。
+**免疫荧光实图示例**　QuIET-IF 从同一张 RGB 荧光图像的同一标注区域导出红、绿、蓝三个颜色分量和合并图。每幅图均为 616 × 407 像素，降采样倍数为 1，比例尺为 20 µm。原始导出文件由 TIFF 无损转为 PNG，像素值保持不变。点击任一图片可查看原尺寸。
 
 ## 安装与恢复
 
