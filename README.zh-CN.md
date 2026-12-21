@@ -8,7 +8,9 @@
 
 **QuIET-IF** 基于 **[Michael Nelson](https://github.com/uw-loci/qupath-extension-image-export-toolkit/blob/v1.5.1/src/main/java/qupath/ext/quiet/QuietExtension.java#L29)** 开发、由 **UW-LOCI** 发布的 [QuPath Image Export Toolkit（QuIET）v1.5.1](https://github.com/uw-loci/qupath-extension-image-export-toolkit/tree/v1.5.1) 二次开发。感谢 Michael Nelson 和原项目贡献者以 Apache 2.0 许可证开放源代码。
 
-**[Blite02](https://github.com/Blite02)** 是 QuIET-IF 的主要维护者。本版面向 **Windows 版 QuPath 0.7.0**。在原有导出向导的基础上，本版支持按标注批量导出空间对齐的单通道图与合并图、实时预览校准比例尺，并按实际选中的区域估算输出尺寸。
+**[Blite02](https://github.com/Blite02)** 是 QuIET-IF 的主要维护者。本版在原有导出向导中实现逐标注批量导出空间对齐的单通道图与合并图、实时预览校准比例尺，以及按实际裁剪范围估算输出尺寸。
+
+**Windows 和 macOS 共用一个 JAR**，目标为 QuPath 0.7.0 和 0.7.1。Apple 芯片和 Intel Mac 需要选择对应的 QuPath 主程序，插件文件相同。Windows 测试已通过，Mac 原生验证待完成。详见 [Mac 安装与排查](docs/MAC.md) 和 [测试范围](docs/BUILD.md)。
 
 | 红色分量 | 绿色分量 | 蓝色分量 | 合并图 |
 |:---:|:---:|:---:|:---:|
@@ -20,14 +22,20 @@
 
 扩展名称为 **QuIET-IF**，菜单入口保留在 **Extensions → QuIET**。
 
-1. 从 [Releases](https://github.com/Blite02/qupath-extension-image-export-toolkit-IF/releases) 找到对应版本。下载 `qupath-extension-image-export-toolkit-1.5.1-IF-custom.1-all.jar` 和 `SHA256SUMS.txt`。在下载目录用 PowerShell 核对下面命令的结果与校验文件中的哈希值。
-2. 保存项目，完全退出所有 QuPath 窗口。将原有 QuIET JAR 移到扩展扫描目录以外并保留备份。两个版本共用同一个扩展入口，**只能加载一个**。如果提示文件被占用，先确认所有 QuPath 进程都已正常退出。
-3. 仅将新版 JAR 放入 QuPath 0.7 的扩展目录。重启 QuPath，打开至少包含一张图像的项目，再打开目标图像。日常使用无需另装 JDK、Gradle 或脚本。
+1. 在分发包或已发布的 [Releases](https://github.com/Blite02/qupath-extension-image-export-toolkit-IF/releases) 中找到 `qupath-extension-image-export-toolkit-1.5.1-IF-custom.2-all.jar` 和 `SHA256SUMS.txt`。可用下方命令核对校验值。
+2. 保存项目，完全退出 QuPath。Mac 上按 ⌘Q。将已有的 QuIET 或旧版 QuIET-IF JAR 移出扩展目录并留作备份。两个版本共用同一个扩展入口，**只能加载一个**。
+3. 打开 QuPath，将新版 JAR 从访达或文件资源管理器拖到主窗口。重启 QuPath，打开至少包含一张图像的项目，再打开目标图像。日常使用无需另装 JDK 或 Gradle。
 4. 进入 **Extensions → QuIET → Image Export… → Rendered Image**，检查是否出现 **Annotation & Channel Export · IF**。如部分参数未显示，可切换到 Advanced 模式。
 5. 需要恢复原版时，保存项目并关闭 QuPath，移出定制 JAR，再放回备份的原版。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\qupath-extension-image-export-toolkit-1.5.1-IF-custom.1-all.jar
+Get-FileHash -Algorithm SHA256 .\qupath-extension-image-export-toolkit-1.5.1-IF-custom.2-all.jar
+```
+
+macOS 终端中，在 JAR 和校验文件所在文件夹执行
+
+```sh
+shasum -a 256 -c SHA256SUMS.txt
 ```
 
 ## 第一次批量导出
@@ -47,7 +55,7 @@ Get-FileHash -Algorithm SHA256 .\qupath-extension-image-export-toolkit-1.5.1-IF-
 - 水平比例尺依据像素宽度和有效降采样计算。校准缺失或指定长度放不下时会提示并省略，固定长度不会自动缩短。
 - 多切片按通道名称匹配。请核对不一致项，必要时分组导出。内存和磁盘预估无法涵盖全部解码器及缓存开销，超大区域建议提高降采样倍数或使用 Tiled Export。
 - 叠加层或 GeoJSON 导出前请保存项目。部分原有叠加按首平面绘制，多 Z/T 图像使用前需核对平面。IF 导出脚本依赖本定制版 JAR。
-- 公开测试使用模拟数据。其他 QuPath 版本、非 Windows 平台及不同设备厂商的数据仍需验证。反馈问题请遵守[隐私说明](CONTRIBUTING.md)。
+- 自动测试使用模拟数据。Mac 实机测试、其他 QuPath 版本及不同设备厂商的数据仍需验证。反馈问题请遵守[隐私说明](CONTRIBUTING.md)。
 
 ## 贡献者及贡献
 

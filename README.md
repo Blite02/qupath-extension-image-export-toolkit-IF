@@ -8,7 +8,9 @@ Export the individual fluorescence channels and a merged image for every selecte
 
 **QuIET-IF** builds on [QuPath Image Export Toolkit (QuIET) v1.5.1](https://github.com/uw-loci/qupath-extension-image-export-toolkit/tree/v1.5.1), originally developed by **[Michael Nelson](https://github.com/uw-loci/qupath-extension-image-export-toolkit/blob/v1.5.1/src/main/java/qupath/ext/quiet/QuietExtension.java#L29)** and published by **UW-LOCI**. Thank you to Michael Nelson and the upstream contributors for sharing QuIET under the Apache 2.0 license.
 
-**[Blite02](https://github.com/Blite02)** is the primary maintainer of QuIET-IF for **QuPath 0.7.0 on Windows**. It extends the original export wizard to batch export aligned channel panels and merged images, preview calibrated scale bars and estimate output sizes from the selected regions.
+**[Blite02](https://github.com/Blite02)** is the primary maintainer of QuIET-IF. The extension adds aligned channel panels and merged images for each selected area, calibrated scale bar previews and crop-based size estimates to the original wizard.
+
+**One JAR for Windows and macOS** · QuPath 0.7.0 and 0.7.1. Choose a QuPath installation for your CPU. The extension JAR is the same for Apple silicon and Intel. Windows tests passed. Native Mac validation is pending. See [Mac installation](docs/MAC.md) and [test coverage](docs/BUILD.md).
 
 | Red | Green | Blue | Merge |
 |:---:|:---:|:---:|:---:|
@@ -20,9 +22,9 @@ Export the individual fluorescence channels and a merged image for every selecte
 
 The extension is listed as **QuIET-IF**. Its commands remain under **Extensions → QuIET**.
 
-1. Download `qupath-extension-image-export-toolkit-1.5.1-IF-custom.1-all.jar` and `SHA256SUMS.txt` from [Releases](https://github.com/Blite02/qupath-extension-image-export-toolkit-IF/releases). A pre-release may appear below another release. Compare the SHA-256 digest before installing.
-2. Save your work and close **all** QuPath windows. Move any existing QuIET JAR to a backup folder outside the extensions directory. Both editions register the same extension.
-3. Copy only the custom JAR to your QuPath 0.7 extensions directory. Restart QuPath, open a project with at least one image and open the target image.
+1. Get `qupath-extension-image-export-toolkit-1.5.1-IF-custom.2-all.jar` and `SHA256SUMS.txt` from the distribution folder or [Releases](https://github.com/Blite02/qupath-extension-image-export-toolkit-IF/releases) when available. Compare the SHA-256 digest before installing.
+2. Save your work and quit QuPath completely (⌘Q on Mac). Back up any earlier QuIET or QuIET-IF JAR outside the extensions directory. Only one version can be loaded.
+3. Start QuPath and drag just the JAR from Finder or Explorer onto the main window. Restart QuPath, open a project containing at least one image and open the target image.
 4. Select **Extensions → QuIET → Image Export… → Rendered Image**. Look for **Annotation & Channel Export · IF**. Switch to Advanced mode if needed.
 
 To roll back, close QuPath, move the custom JAR out and put the original JAR back. Installation requires no separate Gradle or JDK.

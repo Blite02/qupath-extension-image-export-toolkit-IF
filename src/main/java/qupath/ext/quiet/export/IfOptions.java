@@ -36,7 +36,7 @@ public record IfOptions(Scope scope, String nameContains, Level level, boolean m
         Objects.requireNonNull(bar);
         nameContains = nameContains == null ? "" : nameContains.strip();
         if (channels != null) {
-            channels = List.copyOf(channels);
+            channels = channels.stream().map(PortableNames::nfc).toList();
             if (channels.isEmpty()) throw new IllegalArgumentException("Select at least one channel");
         }
     }

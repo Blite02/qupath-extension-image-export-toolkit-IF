@@ -43,9 +43,13 @@ record PublicationBar(double um, double pixels, int x, int y, int thickness, Fon
             size = TextRenderUtils.resolveFontSize(s.fontSize(),d);
             gap = 4;
         }
-        Font font = new Font(original ? Font.SANS_SERIF : b.font(), s.bold() ? Font.BOLD : Font.PLAIN, size);
         String value = BigDecimal.valueOf(length >= 1000 ? length/1000 : length).stripTrailingZeros().toPlainString()
             + (length >= 1000 ? " mm" : " µm");
+        int weight = s.bold() ? Font.BOLD : Font.PLAIN;
+        Font font = original ? new Font(Font.SANS_SERIF, weight, size)
+                : labelFont(b.font(), weight, size, value);
+        if (!original && font.canDisplayUpTo(value) != -1)
+            return omitted("No font available for the scale bar units. Choose another font.");
         Shape glyphs = font.createGlyphVector(FRC, value).getOutline();
         var box = glyphs.getBounds2D();
         int span = (int)Math.ceil(Math.max(px,box.getWidth()));
@@ -66,6 +70,18 @@ record PublicationBar(double um, double pixels, int x, int y, int thickness, Fon
         };
         return new PublicationBar(length,px,left,top,thick,font,label,preset,
                 b.style()==CUSTOM ? Color.decode(b.textColor()) : preset,"");
+    }
+
+    // Saved presets can come from another computer. Reject silent Dialog substitution
+    // and check the micro sign before computing the shared label geometry.
+    static Font labelFont(String requested, int style, int size, String label) {
+        for (String family : new String[]{requested, "Arial", "Helvetica Neue", "Helvetica", Font.SANS_SERIF}) {
+            if (family == null || family.isBlank()) continue;
+            Font f = new Font(family, style, size);
+            if (Font.DIALOG.equals(f.getFamily(Locale.ROOT)) && !Font.DIALOG.equalsIgnoreCase(family)) continue;
+            if (f.canDisplayUpTo(label) == -1) return f;
+        }
+        return new Font(Font.SANS_SERIF, style, size);
     }
 
     // Sample once on the shared composite, never independently on single channels.

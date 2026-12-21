@@ -205,12 +205,11 @@ final class IfExport {
             case ANNOTATION -> root.resolve(roi);
             case CHANNEL -> root.resolve(ch);
         };
-        String stem=slide+"_"+roi+"_"+ch;
-        if(stem.length()>135) stem=stem.substring(0,110)+"_"+Integer.toHexString(stem.hashCode());
+        String stem=PortableNames.shorten(slide+"_"+roi+"_"+ch,135,110);
         String ext="."+extension;
         Path p=folder.resolve(stem+ext);
         for (int k=2; (opt.existing()==Existing.RENAME && Files.exists(p)) ||
-                !reserved.add(p.toString().toLowerCase(Locale.ROOT)); k++)
+                !reserved.add(PortableNames.key(p.toString())); k++)
             p=folder.resolve(stem+"_"+k+ext);
         return p;
     }

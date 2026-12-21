@@ -193,15 +193,22 @@ public class ExportWizard {
         stage.initModality(Modality.NONE);
         stage.initOwner(qupath.getStage());
         stage.setTitle(resources.getString("wizard.title"));
-        stage.setMinWidth(1150);
-        stage.setMinHeight(550);
+        // Use the current screen in JavaFX logical units. Exclude menu bar and Dock.
+        var owner = qupath.getStage();
+        var bounds = javafx.stage.Screen.getScreensForRectangle(owner.getX(), owner.getY(),
+                owner.getWidth(), owner.getHeight()).stream().findFirst()
+                .orElseGet(javafx.stage.Screen::getPrimary).getVisualBounds();
+        double availableWidth = Math.max(1, bounds.getWidth() - 20);
+        double availableHeight = Math.max(1, bounds.getHeight() - 20);
+        stage.setMinWidth(Math.min(1150, availableWidth));
+        stage.setMinHeight(Math.min(550, availableHeight));
 
         root = new BorderPane();
         root.setPadding(new Insets(10));
 
         // Restore wizard size
-        stage.setWidth(QuietPreferences.getWizardWidth());
-        stage.setHeight(QuietPreferences.getWizardHeight());
+        stage.setWidth(Math.min(QuietPreferences.getWizardWidth(), availableWidth));
+        stage.setHeight(Math.min(QuietPreferences.getWizardHeight(), availableHeight));
 
         // Save preferences on close
         stage.setOnCloseRequest(e -> {
@@ -434,7 +441,7 @@ public class ExportWizard {
                 };
                 var scrollPane = new ScrollPane(configPane);
                 scrollPane.setFitToWidth(true);
-                scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
                 centerContent = scrollPane;
                 root.setRight(new GuidelinesPane(qupath, selectedCategory));
                 var adviceItems = imageSelectionPane.getAdviceItems();
@@ -473,7 +480,7 @@ public class ExportWizard {
                 imageSelectionPane.setPanelMode(true);
                 var scroll = new ScrollPane(imageSelectionPane);
                 scroll.setFitToWidth(true);
-                scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
                 centerContent = scroll;
             }
             case 2 -> {
@@ -505,7 +512,7 @@ public class ExportWizard {
                         recipeConfigForScan);
                 var scroll = new ScrollPane(panelLayoutPane);
                 scroll.setFitToWidth(true);
-                scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
                 centerContent = scroll;
             }
             default -> {

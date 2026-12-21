@@ -2,13 +2,29 @@
 plugins { id 'java' }
 
 group = 'io.github.blite02'
-version = '1.5.1-IF-custom.1'
+version = '1.5.1-IF-custom.2'
 
+// Accept a macOS .app bundle without modifying it. Also support an installation
+// root or a directory of host libraries. Do not mix two QuPath versions.
 def appPath = findProperty('qupathApp') ?: System.getenv('QUPATH_APP_DIR')
-if (!appPath || !new File(file(appPath), 'qupath-core-0.7.0.jar').isFile()) {
-    throw new GradleException('Set QUPATH_APP_DIR or -PqupathApp to the QuPath 0.7.0 app folder containing qupath-core-0.7.0.jar.')
+if (!appPath) throw new GradleException('Set QUPATH_APP_DIR or -PqupathApp to a QuPath 0.7.0/0.7.1 .app or app library folder.')
+def possible = ['', 'Contents/app', 'app'].collect { new File(file(appPath), it) }
+def hosts = possible.findAll { dir ->
+    dir.isDirectory() && dir.listFiles().any { it.name ==~ /qupath-core-[0-9].*[.]jar/ }
 }
-def host = fileTree(dir: file(appPath), include: '*.jar')
+if (hosts.size() != 1) throw new GradleException("Expected one QuPath installation in ${appPath}")
+def hostDir = hosts.first()
+def cores = hostDir.listFiles().findAll { it.name ==~ /qupath-core-[0-9].*[.]jar/ }
+if (cores.size() != 1 || !(cores.first().name ==~ /qupath-core-0[.]7[.][01][.]jar/))
+    throw new GradleException('Use one complete QuPath 0.7.0 or 0.7.1 installation.')
+def hostVersion = cores.first().name - 'qupath-core-' - '.jar'
+['qupath-gui-fx','qupath-core-processing','qupath-extension-bioformats'].each { lib ->
+    def matches = hostDir.listFiles().findAll { it.name.startsWith(lib + '-') && it.name.endsWith('.jar') }
+    if (matches.size()!=1 || matches.first().name != "${lib}-${hostVersion}.jar")
+        throw new GradleException("Expected ${lib}-${hostVersion}.jar in the same installation")
+}
+logger.lifecycle("Testing against QuPath ${hostVersion} on ${System.getProperty('os.name')} ${System.getProperty('os.arch')}")
+def host = fileTree(dir: hostDir, include: '*.jar')
 def offlineRepo = findProperty('testRepo')
 repositories {
     if (offlineRepo) {
@@ -41,6 +57,7 @@ test {
     systemProperty 'java.awt.headless', 'true'
     systemProperty 'java.util.prefs.PreferencesFactory', 'qupath.ext.quiet.export.MemoryPreferences'
     systemProperty 'quiet.exampleDir', examples.absolutePath
+    systemProperty 'quiet.hostVersion', hostVersion
     outputs.dir(examples)
     doFirst { examples.mkdirs() }
 }

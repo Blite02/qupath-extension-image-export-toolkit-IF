@@ -19,8 +19,15 @@ public class VerifyJar {
                 if (jar.getEntry(name) == null) throw new IllegalStateException("Missing " + name);
             }
             if (jar.stream().anyMatch(e -> e.getName().startsWith("qupath/lib/")
-                    || e.getName().endsWith(".jar") || e.getName().endsWith("Test.class")))
+                    || e.getName().matches("(?i).*\\.(jar|dll|so|dylib|jnilib|exe)")
+                    || e.getName().endsWith("Test.class")))
                 throw new IllegalStateException("Unexpected runtime or test dependency");
+            for (var item : jar.stream().filter(e -> e.getName().endsWith(".class")).toList()) {
+                try (var in = new java.io.DataInputStream(jar.getInputStream(item))) {
+                    if (in.readInt()!=0xcafebabe || in.readUnsignedShort()!=0 || in.readUnsignedShort()>65)
+                        throw new IllegalStateException("Expected non-preview Java 21 or earlier: "+item.getName());
+                }
+            }
         }
         var providers = ServiceLoader.load(QuPathExtension.class).stream()
                 .filter(p -> p.type().getName().equals("qupath.ext.quiet.QuietExtension")).toList();

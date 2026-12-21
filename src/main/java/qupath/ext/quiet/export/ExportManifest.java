@@ -30,7 +30,9 @@ final class ExportManifest implements AutoCloseable {
             info=Files.newBufferedWriter(root.resolve("export_info"+suffix+".txt"),StandardOpenOption.CREATE_NEW);
         } catch(IOException e) { csv.close(); throw e; }
         try {
-            info.write("QuIET 1.5.1-IF-custom.1 / QuPath 0.7.0   "+OffsetDateTime.now()+"\n");
+            info.write(ScriptGenerator.versionLine()+"   "+OffsetDateTime.now()+"\n");
+            info.write("Platform: "+System.getProperty("os.name")+" "+System.getProperty("os.arch")
+                    +" / Java "+Runtime.version()+"\n");
             info.write("Rendered RGB (display mapped, not for raw intensity measurements). RGB Component is a composite component.\n");
             info.write("Coordinates and Pixel_Size (µm/px) refer to the source. Effective_um_px uses horizontal calibration.\n");
             info.write("Display "+cfg.getDisplaySettingsMode()+"   Format "+cfg.getFormat()+"   Overlay "+cfg.getRenderMode()+"\n");

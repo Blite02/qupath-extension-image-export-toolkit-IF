@@ -24,7 +24,7 @@ public final class IfScript {
     public static String generate(RenderedExportConfig cfg,String prefix,String suffix,boolean strip) {
         if(cfg.overlays().classifierName()!=null && cfg.overlays().classifierName().startsWith("\0"))
             throw new IllegalArgumentException("Choose a saved classifier to generate an IF script");
-        return "// Requires QuIET 1.5.1-IF-custom.1 in QuPath. Run once in the project.\n"
+        return "// Requires QuIET-IF. Generated with "+ScriptGenerator.versionLine()+". Run once in the project.\n"
              + "// Selected annotations use the active selection at run time. Check the output path and existing-file mode.\n"
              + "def project = getProject()\n"
              + "def recipe = "+ScriptGenerator.quote(GSON.toJson(cfg))+"\n"

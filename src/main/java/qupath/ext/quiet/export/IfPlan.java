@@ -53,8 +53,9 @@ public final class IfPlan {
         for (int i=0; i<names.size(); i++) {
             String n = rgb && names.size()==3 ? List.of("Red","Green","Blue").get(i) : names.get(i);
             if (n==null || n.isBlank()) n="Channel_"+(i+1);
+            n=PortableNames.nfc(n);
             String key=n;
-            for(int k=2; !used.add(key.toLowerCase(Locale.ROOT)); k++) key=n+" ["+k+"]";
+            for(int k=2; !used.add(PortableNames.key(key)); k++) key=n+" ["+k+"]";
             result.add(key);
         }
         return result;
@@ -139,7 +140,7 @@ public final class IfPlan {
             String folder=unique(safe(n.isBlank()? String.format(Locale.ROOT,"Annotation_%03d",++sequence):n),used);
             if (o.scope()==IfOptions.Scope.SELECTED_ANNOTATIONS && !selected.contains(a)) continue;
             if (cfg.getSelectedClassifications()!=null && !cfg.getSelectedClassifications().contains(ClassNames.displayName(a))) continue;
-            if (!n.toLowerCase(Locale.ROOT).contains(o.nameContains().toLowerCase(Locale.ROOT))) continue;
+            if (!PortableNames.key(n).contains(PortableNames.key(o.nameContains()))) continue;
             boolean nested=a.getParent()!=null && a.getParent().isAnnotation();
             boolean parent=a.getChildObjects().stream().anyMatch(PathObject::isAnnotation);
             if (!switch(o.level()) {
@@ -163,16 +164,16 @@ public final class IfPlan {
 
     static String safe(String name) {
         String n=name.replaceAll("[\\p{Cntrl}<>:\"/\\\\|?*]","_").strip();
-        if(n.length()>60) n=n.substring(0,48)+"_"+Integer.toHexString(n.hashCode());
+        n=PortableNames.nfc(n);
         n=n.replaceAll("[. ]+$","");
         if(n.isBlank()) n="Unnamed";
+        if(n.startsWith(".")) n="_"+n; // Avoid creating hidden Finder items.
+        n=PortableNames.shorten(n,60,48);
         if(n.matches("(?i)(con|prn|aux|nul|com[1-9]|lpt[1-9])(\\..*)?")) n="_"+n;
         return n;
     }
     static String unique(String base,Set<String> used) {
-        String n=base;
-        for(int i=2; !used.add(n.toLowerCase(Locale.ROOT)); i++) n=base+"_"+i;
-        return n;
+        return PortableNames.unique(base,used);
     }
 
     Slide inspect(String name, ImageData<BufferedImage> data, PathObjectHierarchy hierarchy, RenderedExportConfig c) throws java.io.IOException {
