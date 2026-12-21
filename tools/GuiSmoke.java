@@ -51,38 +51,44 @@ public final class GuiSmoke {
             Path store=Path.of(args[1],"isolated-prefs.xml");
             boolean restart=Files.exists(store);
             if(restart) try(var in=Files.newInputStream(store)) { java.util.prefs.Preferences.importPreferences(in); }
+            // On a macOS runner use ordinary windows, including the preview stage.
+            boolean hideWindows = !System.getProperty("os.name", "").startsWith("Mac");
+            System.out.println("SMOKE starting JavaFX on " + System.getProperty("os.arch"));
             Platform.startup(()->{
                 Platform.setImplicitExit(false);
-                javafx.stage.Window.getWindows().addListener(
+                if (hideWindows) javafx.stage.Window.getWindows().addListener(
                     (javafx.collections.ListChangeListener<javafx.stage.Window>)change->{
                         while(change.next()) for(var window:change.getAddedSubList()) window.setOpacity(0);
                     });
             });
             var qp=fx(()-> {
                 var stage=new Stage();
-                stage.setOpacity(0);
-                var gui=QuPathGUI.createInstance(stage);
-                gui.setProject(project);
-                expect(gui.openImageEntry(entry),"open failed");
-                return gui;
+                if (hideWindows) stage.setOpacity(0);
+                System.out.println("SMOKE creating QuPath");
+                return QuPathGUI.createInstance(stage);
             });
-            var extension=new qupath.ext.quiet.QuietExtension();
-            fx(()->{
-                var menu=qp.getMenu("Extensions>QuIET",false);
-                if(menu==null || menu.getItems().isEmpty()) extension.installExtension(qp);
-                return null;
-            });
+            // Let QuPath's queued extension setup run before opening a project.
+            // Require automatic menu discovery from the packaged JAR.
             fx(()->{
                 var menu=qp.getMenu("Extensions>QuIET",false);
                 expect(menu!=null && menu.getItems().size()>=2,"missing menu");
                 expect(menu.getItems().stream().anyMatch(it->"Image Export...".equals(it.getText())),"missing image menu");
-                System.out.println("SMOKE version "+extension.QUIET_VERSION+" menu "+menu.getItems().size());
+                System.out.println("SMOKE version "+qupath.ext.quiet.QuietExtension.QUIET_VERSION+" menu "+menu.getItems().size());
+                System.out.println("SMOKE setting project");
+                qp.setProject(project);
                 return null;
             });
-            var data=qp.getImageData();
+            fx(()->{
+                System.out.println("SMOKE opening synthetic image");
+                expect(qp.openImageEntry(entry),"open failed");
+                System.out.println("SMOKE synthetic image opened");
+                return null;
+            });
+            var data=fx(()->requireNonNull(qp.getImageData(),"missing image data"));
             var gson=new com.google.gson.Gson();
             var settings=fx(()->gson.toJson(DisplaySettingUtils.displayToSettings(qp.getViewer().getImageDisplay(),"test")));
             var wizard=fx(()->{
+                System.out.println("SMOKE opening export wizard");
                 var ctr=ExportWizard.class.getDeclaredConstructor(QuPathGUI.class,boolean.class);
                 ctr.setAccessible(true);
                 var w=ctr.newInstance(qp,false);

@@ -37,9 +37,55 @@ if [[ "${QUIET_GUI_CHECK:-1}" == 1 ]]; then
   work="$(mktemp -d "$PWD/build/mac-check.XXXXXX")"
   "$JAVA_HOME/bin/javac" -encoding UTF-8 -proc:none -cp "$cp" -d "$work" \
     tools/GuiSmoke.java src/test/java/qupath/ext/quiet/export/MemoryPreferences.java
+  options=("-XX:ErrorFile=$work/hs_err_pid%p.log" -Dprism.verbose=true)
+  if [[ "$arch" == x86_64 && "${GITHUB_ACTIONS:-}" == true ]]; then
+    echo "Intel CI: using JavaFX software rendering for GUI checks"
+    options+=(-Dprism.order=sw)
+  fi
+  # Print only diagnostic fields for this test process, never the full crash report.
+  diagnose_failure() {
+    local pid="$1" report="$work/hs_err_pid$1.log"
+    if [[ -f "$report" ]]; then
+      grep -E '^# (SIG|Problematic frame|[CVJjv]  )|^V  |^C  ' "$report" | head -30
+    fi
+    [[ "${GITHUB_ACTIONS:-}" == true ]] || return 0
+    python3 - "$pid" <<'PY'
+import json, pathlib, sys, time
+
+pid = int(sys.argv[1])
+folder = pathlib.Path.home() / "Library/Logs/DiagnosticReports"
+for attempt in range(12):
+    for path in folder.glob("*.ips"):
+        try:
+            text = path.read_text()
+            data, end = json.JSONDecoder().raw_decode(text)
+            if "pid" not in data:
+                data = json.loads(text[end:])
+            if data.get("pid") != pid:
+                continue
+            print("GUI fault:", data.get("exception"), data.get("termination"))
+            thread = data["threads"][data["faultingThread"]]
+            print("Crashed thread:", thread.get("name"), thread.get("queue"))
+            for frame in thread["frames"][:30]:
+                binary = data["usedImages"][frame["imageIndex"]]
+                print("Frame:", binary.get("name"), frame.get("symbol"), frame.get("imageOffset"))
+            sys.exit(0)
+        except (OSError, ValueError, IndexError, KeyError, TypeError):
+            continue
+    time.sleep(1)
+print("No macOS fault stack available for test PID", pid)
+PY
+  }
   for pass in 1 2; do
     echo "GUI pass $pass"
-    "$java" -Djava.util.prefs.PreferencesFactory=qupath.ext.quiet.export.MemoryPreferences \
-      "-Duser.home=$work" -Dfile.encoding=UTF-8 -cp "$cp:$work" GuiSmoke "$PWD/build/examples/demo/Merge.png" "$work"
+    "$java" "${options[@]}" -Djava.util.prefs.PreferencesFactory=qupath.ext.quiet.export.MemoryPreferences \
+      "-Duser.home=$work" -Dfile.encoding=UTF-8 -cp "$cp:$work" GuiSmoke "$PWD/build/examples/demo/Merge.png" "$work" &
+    pid=$!
+    wait "$pid" || {
+      status=$?
+      echo "GUI pass $pass failed (PID $pid, exit $status)" >&2
+      diagnose_failure "$pid" || echo 'Unable to collect crash diagnostics.' >&2
+      exit "$status"
+    }
   done
 fi
