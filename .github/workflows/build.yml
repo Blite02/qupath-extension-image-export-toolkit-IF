@@ -49,7 +49,7 @@ jobs:
           $jars = @(Get-ChildItem -Path build/libs -Filter '*-all.jar' -File)
           if ($jars.Count -ne 1) { throw 'Expected one installable JAR' }
           $jar = $jars[0]
-          java '-Djava.awt.headless=true' -cp "$env:QUPATH_APP_DIR\*;$($jar.FullName)" tools/VerifyJar.java $jar.FullName 1.5.1-IF-custom.1
+          java '-Djava.awt.headless=true' -cp "$env:QUPATH_APP_DIR\*;$($jar.FullName)" tools/VerifyJar.java $jar.FullName 1.5.1-IF-custom.2
           if ($LASTEXITCODE -ne 0) { throw 'Service discovery failed' }
           $hash = (Get-FileHash -Algorithm SHA256 $jar.FullName).Hash.ToLowerInvariant()
           "$hash  $($jar.Name)" | Set-Content -Encoding ascii build/libs/SHA256SUMS.txt
