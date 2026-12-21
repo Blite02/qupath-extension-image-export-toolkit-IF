@@ -4,7 +4,7 @@
 
 同一个插件适用于两种 Mac 的安装流程。Apple 芯片和 Intel 的区别在于 QuPath 主程序。请在苹果菜单 → 关于本机中查看芯片类型，按 [QuPath 安装说明](https://qupath.readthedocs.io/en/stable/docs/intro/installation.html#macos) 选择相符的 QuPath 0.7.0 或 0.7.1。已有这两个版本之一且能正常打开图片时，无需重装。无需单独安装 Java、Gradle 或编程软件。
 
-**验证范围**　Windows 环境已通过编译、导出和界面测试。两套 Mac JavaFX 组件已交叉检查，仍待验证 Mac 实机安装、界面与导出。建议先用测试项目试用。
+**验证范围**　[macOS 自动测试](https://github.com/Blite02/qupath-extension-image-export-toolkit-IF/actions/runs/50740303009)覆盖 Apple 芯片和 Intel Mac 上的 QuPath 0.7.0、0.7.1。四组均通过插件加载、模拟图导出、预览和重启检查。Intel 测试使用 JavaFX 软件渲染。插件不会更改用户电脑的渲染设置。首次使用建议先导出一个标注。
 
 ## 安装和升级
 
@@ -35,7 +35,7 @@
 
 ## English quick start
 
-Use the same JAR on Apple silicon and Intel. Choose the appropriate [QuPath host](https://qupath.readthedocs.io/en/stable/docs/intro/installation.html#macos) for your processor. Native Mac testing is pending. Start with a disposable project.
+Use the same JAR on Apple silicon and Intel. Choose the appropriate [QuPath host](https://qupath.readthedocs.io/en/stable/docs/intro/installation.html#macos) for your processor. [Automated macOS checks](https://github.com/Blite02/qupath-extension-image-export-toolkit-IF/actions/runs/50740303009) passed on both architectures with QuPath 0.7.0 and 0.7.1. The Intel test used JavaFX software rendering. The extension leaves your rendering settings unchanged. Start with a test project.
 
 1. Save, quit completely with **⌘Q**, and move any older QuIET or QuIET-IF JAR outside the extensions folder. If managed through a catalog, uninstall that copy using the extension manager. Load only one version.
 2. Open QuPath and drag the JAR from Finder onto its main window. Select a writable user directory if prompted. Quit and relaunch.

@@ -10,7 +10,7 @@ Export the individual fluorescence channels and a merged image for every selecte
 
 **[Blite02](https://github.com/Blite02)** is the primary maintainer of QuIET-IF. The extension adds aligned channel panels and merged images for each selected area, calibrated scale bar previews and crop-based size estimates to the original wizard.
 
-**One JAR for Windows and macOS** · QuPath 0.7.0 and 0.7.1. Choose a QuPath installation for your CPU. The extension JAR is the same for Apple silicon and Intel. Windows tests passed. Native Mac validation is pending. See [Mac installation](docs/MAC.md) and [test coverage](docs/BUILD.md).
+**One JAR for Windows and macOS** · QuPath 0.7.0 and 0.7.1. Install QuPath for your processor, then use the same extension JAR on Windows, Apple silicon or Intel Mac. Automated export checks passed on all three platforms. See [Mac installation](docs/MAC.md) and [test coverage](docs/BUILD.md).
 
 | Red | Green | Blue | Merge |
 |:---:|:---:|:---:|:---:|

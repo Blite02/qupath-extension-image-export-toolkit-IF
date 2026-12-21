@@ -49,9 +49,10 @@ The following local checks ran on **Windows 11 amd64**, JDK 25.0.2 and Gradle 9.
 | QuPath 0.7.1 Windows | Clean build, 350/350 passed, package discovery, two GUI launches |
 | Apple silicon JavaFX 25.0.2 on Windows | Cross-compile, package discovery and 350/350 headless tests passed |
 | Intel Mac JavaFX 25.0.2 on Windows | Cross-compile, package discovery and 350/350 headless tests passed |
-| Native macOS | Pending on Apple silicon and Intel. No Mac GUI or installation result is claimed. |
 
-The full Mac packages timed out. For each CPU, the five OpenJFX modules used for the cross-check (base, controls, graphics, fxml and swing) matched their SHA-256 entries in the 0.7.0 package's CodeResources listing. Cross-checks used a reconstructed Contents/app tree with QuPath 0.7.0 API JARs from Windows and matching shared dependencies. These tests cannot exercise the native Mac windowing system, codecs, file permissions or fonts. All four local builds produced byte-identical extension JARs. The service check also rejects bundled native libraries and unexpected bytecode versions.
+The four local builds produced byte-identical JARs. The JavaFX cross-checks used a reconstructed Contents/app tree. The service check rejects bundled native libraries and unexpected bytecode versions.
+
+GitHub Actions ran separate checks on commit `df4b090`. The [Windows build](https://github.com/Blite02/qupath-extension-image-export-toolkit-IF/actions/runs/50740302994) passed on QuPath 0.7.0. The [macOS workflow](https://github.com/Blite02/qupath-extension-image-export-toolkit-IF/actions/runs/50740303009) used full, checksum-verified QuPath packages and passed all four combinations of Apple silicon and Intel with QuPath 0.7.0 and 0.7.1. Each combination launched QuPath twice. The Intel runners used JavaFX software rendering, so the results do not cover hardware acceleration on Intel. Every Mac build matched the release JAR's SHA-256 digest. These tests used synthetic images and temporary projects.
 
 The [GUI check](../tools/GuiSmoke.java) created two saved annotations and one unsaved annotation on a synthetic image. Each launch exported 12 TIFFs and replayed the generated script to get 12 more. The check covered menu discovery, live preview, display preservation and persistence across restarts. No private slides were used.
 
